@@ -1,15 +1,14 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.bundler)
+    alias(libs.plugins.velocityPlugin)
 }
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-    setupPaperRepository()
+velocityPlugin {
+    velocity(libs.velocity.api)
+    jarName = "WarnActions-${project.version}"
 }
 
 repositories {
+    mavenCentral()
     listOf("https://mvn-repo.arim.space/lesser-gpl3", "https://mvn-repo.arim.space/affero-gpl3").forEach {
         maven {
             url = uri(it)
@@ -21,17 +20,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly(libs.velocity.api)
     compileOnly(libs.libertybans)
 
     implementation(libs.codec4j.io.yaml) {
         exclude("org.yaml", "snakeyaml")
     }
-}
-
-bundler {
-    copyToRootBuildDirectory("WarnActions-${project.version}")
-    replacePluginVersionForVelocity(project.version)
 }
 
 tasks.shadowJar {
